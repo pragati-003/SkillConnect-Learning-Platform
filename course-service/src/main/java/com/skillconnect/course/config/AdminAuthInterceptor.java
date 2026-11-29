@@ -25,9 +25,11 @@ public class AdminAuthInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws IOException {
         String method = request.getMethod();
-        if (HttpMethod.OPTIONS.matches(method) || HttpMethod.GET.matches(method)) {
-            return true;
-        }
+        if (HttpMethod.OPTIONS.matches(method)
+            || HttpMethod.GET.matches(method)
+            || HttpMethod.HEAD.matches(method)) {
+        return true;
+    }
 
         String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
         if (authHeader == null || !authHeader.startsWith("Basic ")) {
